@@ -3442,6 +3442,21 @@ describe("HTTP requests", () => {
     expect(response.status).toBe(405);
     await response.text();
   });
+
+  it("reports only the HTTP error if cancelling the response body fails", async () => {
+    let originalFetch = globalThis.fetch;
+    globalThis.fetch = async () => new Response(new ReadableStream({
+      cancel() { throw new Error("cancel failed"); }
+    }), { status: 500 });
+    try {
+      await expectNoUnhandledRejections(async () => {
+        let cap = newHttpBatchRpcSession<TestTarget>("http://example.com");
+        await expect(() => cap.square(6)).rejects.toThrow("RPC request failed: 500");
+      });
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
 });
 
 describe("WebSockets", () => {

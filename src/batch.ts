@@ -82,7 +82,8 @@ export function newHttpBatchRpcSession(
     });
 
     if (!response.ok) {
-      response.body?.cancel();
+      // Report the HTTP status even if the body can't be cancelled.
+      response.body?.cancel().catch(() => {});
       throw new Error(`RPC request failed: ${response.status} ${response.statusText}`);
     }
 
