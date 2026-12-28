@@ -324,10 +324,10 @@ describe("workerd RPC server", () => {
     // Test that we can pass a Durable Object stub over RPC.
     {
       let foo = cap.getDurableObject("foo");
-      foo.setValue(123);
+      void foo.setValue(123);
 
       let bar = await cap.getDurableObject("bar");
-      bar.setValue("abc");
+      void bar.setValue("abc");
 
       expect(await foo.getValue()).toBe(123);
       expect(await bar.getValue()).toBe("abc");
@@ -453,7 +453,9 @@ describe("workerd RPC server", () => {
     {
       let local = await session.getLocalTarget();
       expect(await local.increment(5)).toBe(15);
-      await expect(local.increment("bad" as unknown as number))
+      // Pass a function, not the promise: native RPC promises are callable, so vitest would invoke
+      // the promise itself and leave the original rejection unhandled.
+      await expect(() => local.increment("bad" as unknown as number))
           .rejects.toThrow(/expected number, got string/);
     }
   })

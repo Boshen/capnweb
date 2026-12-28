@@ -32,7 +32,7 @@ export async function setup(project: TestProject) {
 
     // Here we're just routing all requests to RPC, but normally you'd do some routing on
     // request.url and then call this only for your API route.
-    nodeHttpBatchRpcResponse(request, response, new TestTarget(), {
+    void nodeHttpBatchRpcResponse(request, response, new TestTarget(), {
       // The unit test runs on a different origin, so for the sake of the browser test runners,
       // we'll need to enable CORS. Real apps may or may not want this. Understanding CORS is
       // beyond the scope of this example.

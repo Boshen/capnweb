@@ -989,7 +989,7 @@ describe("local stub", () => {
     using counters = await fib.map(i => {
       let counter = stub.makeCounter(i);
       let val = counter.increment(3);
-      outerCounter.increment();
+      void outerCounter.increment();
       return {counter, val};
     });
 
@@ -2146,7 +2146,7 @@ describe("map() over RPC", () => {
     using counters = await fib.map(i => {
       let counter = stub.makeCounter(i);
       let val = counter.increment(3);
-      outerCounter.increment();
+      void outerCounter.increment();
       return {counter, val};
     });
 
@@ -3239,7 +3239,7 @@ describe("constructing RpcPromise from a promise", () => {
   });
 
   it("does not report an unhandled rejection for an unused promise", async () => {
-    new RpcPromise<Counter>(Promise.reject(new Error("ignored")));
+    void new RpcPromise<Counter>(Promise.reject(new Error("ignored")));
     await pumpMicrotasks();
   });
 
@@ -3662,7 +3662,7 @@ describe("WritableStream over RPC", () => {
       receiveStream(stream: WritableStream) {
         // Start writing but don't close - just return immediately
         let writer = stream.getWriter();
-        writer.write("data");
+        void writer.write("data");
         // Note: not calling writer.close()
       }
     }

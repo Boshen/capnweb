@@ -229,7 +229,6 @@ export function loadValidator(
   }
   const declarations = code.slice(start, end);
 
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
   return new Function("__cw", `${declarations}\nreturn ${binding};`)(
     cw
   ) as ServiceValidator;
