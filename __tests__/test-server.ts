@@ -13,7 +13,7 @@
 //   identical regardless.
 
 import { WebSocketServer, AddressInfo } from 'ws'
-import type { TestProject } from 'vitest/node'
+import type { TestProject } from 'vite-plus/test/node'
 import * as url from 'url'
 import { newWebSocketRpcSession, nodeHttpBatchRpcResponse } from '../src/index.js';
 import { TestTarget } from './test-util.js';

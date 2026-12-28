@@ -1,7 +1,7 @@
 // Non-homomorphic mapped types materialize members synthetically, so their property
 // symbols carry no declaration. A prior version dropped declaration-less properties,
 // emitting an empty v.object({}) that validates nothing. Pin a real validator per key.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import {
   accepts,
   checkedMethod,

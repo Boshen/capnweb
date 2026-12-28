@@ -3,7 +3,7 @@
 //     https://opensource.org/license/mit
 
 /// <reference types="@cloudflare/workers-types" />
-import { expect, it, describe } from "vitest";
+import { expect, it, describe } from "vite-plus/test";
 import { RpcStub as NativeRpcStub, RpcTarget as NativeRpcTarget, env, DurableObject } from "cloudflare:workers";
 import { newHttpBatchRpcSession, newWebSocketRpcSession, RpcStub, RpcPromise, RpcTarget } from "../src/index-workers.js";
 import { v, wrapServerTarget, __validateRpcClass, type ServiceValidator } from "../packages/capnweb-validate/src/internal/core.js";

@@ -1,6 +1,6 @@
 // The depth cap that bounds validator recursion must fail CLOSED: a value
 // nested past the limit is rejected, not silently accepted unvalidated.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import { v } from "../src/internal/core.js";
 
 function nest<T>(times: number, wrap: (inner: T) => T, base: T): T {

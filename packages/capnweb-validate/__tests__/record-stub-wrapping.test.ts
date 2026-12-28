@@ -3,7 +3,7 @@
 // validated on the client (the side that receives the return). v.object stores
 // its index validator in the shape; wrapResolvedValue and propertyValidatorFor
 // consult it for keys not covered by a fixed property.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import { v, wrapClientStub, type ServiceValidator } from "../src/internal/core.js";
 
 const userStub = v.stubOf({

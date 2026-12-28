@@ -6,7 +6,7 @@
 // exhaustion (issue #184): bigint length cap, message nesting depth, and max message size. See
 // `RpcLimits` / `DEFAULT_LIMITS` in src/serialize.ts.
 
-import { expect, it, describe } from "vitest"
+import { expect, it, describe } from "vite-plus/test"
 import { deserialize, serialize, RpcSession, RpcTransport, RpcTarget, DEFAULT_LIMITS,
          DEFAULT_MAX_DEPTH, type RpcLimits } from "../src/index.js"
 

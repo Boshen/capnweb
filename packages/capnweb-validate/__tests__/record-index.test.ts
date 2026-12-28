@@ -1,6 +1,6 @@
 // Keys cross the wire as strings, so numeric index signatures need their value
 // validator emitted too; a prior version dropped it and accepted any object.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import {
   accepts,
   checkedMethod,

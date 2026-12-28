@@ -1,7 +1,7 @@
 // Validation runs on the receiving side only: a server checks the arguments it
 // is called with, a client checks the return values it gets back. Outgoing
 // values are left for the peer to validate on arrival.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import {
   v,
   wrapClientStub,

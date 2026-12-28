@@ -1,5 +1,5 @@
 // Error subclasses go through the error wire path, so they must lower to v.error, not a structural v.object.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import {
   accepts,
   checkedMethod,

@@ -1,5 +1,5 @@
 // Free class type params the decorator can't specialize: unconstrained defaults to any (warn), constrained validates the constraint, generic methods still error.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import {
   accepts,
   checkedMethod,

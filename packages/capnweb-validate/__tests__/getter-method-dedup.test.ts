@@ -1,7 +1,7 @@
 // A getter and a same-named, same-shape method must not dedup to one validator:
 // the dedup signature includes isGetter, so a `get config(): string` service and
 // a `config(): string` service get distinct validators with the correct flag.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import { checkedMethod, loadValidator, transformFixture } from "./helpers.js";
 import { v } from "../src/internal/core.js";
 

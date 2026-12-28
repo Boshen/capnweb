@@ -1,6 +1,6 @@
 // End-to-end: transform validateStub source → load the emitted validator →
 // wire it through wrapClientStub → assert runtime validation behavior.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import {
   transformFixture,
   loadValidator,

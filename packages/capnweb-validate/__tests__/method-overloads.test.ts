@@ -1,6 +1,6 @@
 // Overloaded methods pass through unvalidated (with a warning) since validating
 // against only the first signature would reject valid calls to other overloads.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import {
   checkedMethod,
   DECORATOR_SHIM,

@@ -1,6 +1,6 @@
 // Branded primitives (`string & { __brand }`) must collapse to their underlying
 // primitive, not be walked as objects (which would reject brand/.toString fields).
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import {
   accepts,
   checkedMethod,

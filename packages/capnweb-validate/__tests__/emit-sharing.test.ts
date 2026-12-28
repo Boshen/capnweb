@@ -1,5 +1,5 @@
 // Named shapes are hoisted once and cross-referenced via `lazy` so cycles/order can't capture an unassigned binding; method refs stay direct.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import {
   checkedMethod,
   loadValidator,

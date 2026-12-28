@@ -2,7 +2,7 @@
 // @cloudflare/workers-types, wrangler worker-configuration.d.ts, @types/node);
 // emit v.response for any of them, but not for a module-scoped type that just
 // reuses the name.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import {
   accepts,
   checkedMethod,

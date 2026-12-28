@@ -10,7 +10,6 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "baseUrl": ".",
     "paths": {
       "capnweb": ["../../../dist/index-workers.d.ts"],
       "capnweb-validate": ["../../../packages/capnweb-validate/dist/index.d.mts"],

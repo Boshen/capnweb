@@ -2,7 +2,7 @@
 // "unsupported". The transform must reject File at build time rather than emit
 // v.blob, which would accept a subclass in a Blob-typed position. Blob itself
 // stays supported.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import { checkedMethod, loadValidator, transformFixture } from "./helpers.js";
 import { v } from "../src/internal/core.js";
 

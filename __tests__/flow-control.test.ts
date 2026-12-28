@@ -2,7 +2,7 @@
 // Licensed under the MIT license found in the LICENSE.txt file or at:
 //     https://opensource.org/license/mit
 
-import { expect, it, describe } from "vitest"
+import { expect, it, describe } from "vite-plus/test"
 import { FlowController, type SendToken } from "../src/streams.js"
 
 // To emulate random-ish chunk sizes while keeping the test reproducible, we cycle through this

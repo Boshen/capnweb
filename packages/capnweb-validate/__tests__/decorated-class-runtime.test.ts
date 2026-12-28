@@ -10,7 +10,7 @@
 // Regression tests for the GitHubPullRequestImpl-extends-GitHubIssueImpl
 // failure ("X is not in the generated validator").
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import {
   __validateRpcClass,
   isWrappedMethod,

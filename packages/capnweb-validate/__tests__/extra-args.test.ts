@@ -1,6 +1,6 @@
 // Extra args past the declared parameter list are ignored, so a newer caller
 // can pass a parameter this build's signature doesn't know about.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import { checkedMethod, loadValidator, transformFixture } from "./helpers.js";
 import {
   v,

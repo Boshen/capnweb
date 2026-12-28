@@ -7,7 +7,7 @@
 // record-index, mapped-types, getters, namespace-imports, rpc-compatible-types,
 // method-overloads, generic-class, fetcher-detection, ...).
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { isTypeScriptLibFileName } from "../src/transform/type-introspector.js";
 import {

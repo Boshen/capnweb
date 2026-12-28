@@ -1,6 +1,6 @@
 // Getters are a real RPC surface (get(["name"]) reads the accessor over the wire). A prior
 // version dropped them, leaking values unvalidated and skipping the build-time wire-type check.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import {
   wrapServerTarget,
   wrapClientStub,

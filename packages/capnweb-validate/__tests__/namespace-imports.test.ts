@@ -1,6 +1,6 @@
 // Regression: collectors only matched bare-identifier callees, so namespace-qualified
 // markers (ns.marker(...)) were silently skipped instead of rewritten.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import {
   checkedMethod,
   loadValidator,

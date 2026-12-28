@@ -1,5 +1,5 @@
 // Regressions: optional methods (union with undefined reports no call signatures) were dropped, and unresolved generics leaked the raw TS flag bitmask.
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import {
   accepts,
   checkedMethod,
