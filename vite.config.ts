@@ -162,6 +162,10 @@ export default defineConfig({
     ],
   },
 
+  check: {
+    fmt: false, // The repo has no auto-formatter by choice.
+  },
+
   lint: {
     extends: [cloudflare],
     env: cloudflare.env,
