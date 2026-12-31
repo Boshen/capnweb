@@ -103,7 +103,7 @@ export class BunWebSocketTransport<T = undefined> implements RpcTransport {
       return;
     }
 
-    let strData = typeof data === "string" ? data : data.toString("utf-8");
+    let strData = typeof data === "string" ? data : data.toString();
 
     if (this.#receiveResolver) {
       this.#receiveResolver(strData);

@@ -46,7 +46,7 @@
     "test:bun": "bun test __tests__/bun.test.ts",
     "test:ci": "vp run test && bun test __tests__/bun.test.ts",
     "test:watch": "vp test",
-    "test:types": "tsc --project __type-tests__/tsconfig.json --noEmit",
+    "test:types": "vp run build && tsc --project __type-tests__/tsconfig.json --noEmit && tsc --project packages/capnweb-validate/tsconfig.json",
     "prepublishOnly": "pnpm run build"
   },
   "devDependencies": {

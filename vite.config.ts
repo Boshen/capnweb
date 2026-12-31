@@ -178,7 +178,8 @@ export default defineConfig({
     env: cloudflare.env,
     // The docs site is an Astro project with generated types; `astro check` covers it.
     ignorePatterns: [...cloudflare.ignorePatterns, 'packages/docs/**'],
-    // `test:types` type-checks the public API. The runtime tests have never been type-checked.
+    // `test:types` type-checks the library and its public API. The runtime tests have never been
+    // type-checked.
     options: { typeCheck: false },
     rules: {
       // Style only. Enabling these rewrites thousands of lines and conflicts with open pull requests.
