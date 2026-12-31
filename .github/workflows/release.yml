@@ -33,6 +33,8 @@ jobs:
       - run: vp install --frozen-lockfile
       # we explicitly run here because changesets might not be running the build step https://github.com/changesets/changesets/issues/860#issuecomment-1316398728
       - run: vp run build
+      # `vp pack` does not fail on type errors.
+      - run: vp run test:types
 
       - id: changesets
         uses: changesets/action@v1
@@ -85,6 +87,8 @@ jobs:
 
       - run: vp install --frozen-lockfile
       - run: vp run build
+      # `vp pack` does not fail on type errors.
+      - run: vp run test:types
 
       - name: Modify package.json version
         run: pnpm exec tsx .github/version-script.ts
