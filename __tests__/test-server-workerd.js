@@ -7,7 +7,7 @@
 // This is only used by the workerd tests, across a service binding.
 //
 // This file is JavaScript instead of TypeScript because otherwise we'd need to set up a separate
-// build step for it. Instead, we're getting by configuring the worker in vitest.config.ts by
+// build step for it. Instead, we're getting by configuring the worker in vite.config.ts by
 // just specifying the raw JS modules.
 
 import { newWorkersRpcResponse } from "../dist/index-workers.js";
