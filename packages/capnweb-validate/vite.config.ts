@@ -36,4 +36,10 @@ export default defineConfig({
     platform: "node",
     deps: { neverBundle: [/node_modules/, "typescript", "capnweb"] },
   },
+  run: {
+    tasks: {
+      // The declarations refer to the types in capnweb's dist.
+      pack: { command: "vp pack", dependsOn: ["capnweb#pack"] },
+    },
+  },
 });

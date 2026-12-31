@@ -47,6 +47,13 @@ export default defineConfig({
     },
   ],
 
+  run: {
+    tasks: {
+      // `pnpm run build` runs this, then the same task in packages/capnweb-validate.
+      pack: { command: ['vp pack', 'node scripts/check-dist-ascii.mjs'] },
+    },
+  },
+
   oxc: {
     target: 'es2022', // Transpile using syntax for browser compatibility
   },

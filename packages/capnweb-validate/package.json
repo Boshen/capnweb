@@ -70,7 +70,7 @@
     "capnweb-validate": "./dist/cli.cjs"
   },
   "scripts": {
-    "build": "vp pack",
+    "build": "vp run pack",
     "build:watch": "vp pack --watch",
     "test": "vp test run --root ../.. --project node packages/capnweb-validate/__tests__"
   },
