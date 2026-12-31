@@ -15,20 +15,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
           node-version: "24"
-          cache: "pnpm"
+          cache: true
+          run-install: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: vp install --frozen-lockfile
 
       - name: Lint Markdown
-        run: pnpm run lint:md
+        run: vp run lint:md
 
   # Production deploys via Workers Builds. Fail the docs build on the PR rather
   # than discovering it only after merge.
@@ -43,23 +41,21 @@ jobs:
           # that resolves to the one commit that was fetched.
           fetch-depth: 0
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
           node-version: "24"
-          cache: "pnpm"
+          cache: true
+          run-install: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: vp install --frozen-lockfile
 
       - name: Build docs
-        run: pnpm --filter capnweb-docs build
+        run: vp run capnweb-docs#build
 
       - name: Check docs
-        run: pnpm --filter capnweb-docs check
+        run: vp run capnweb-docs#check
 
   test:
     runs-on: ubuntu-latest
@@ -70,29 +66,24 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
           node-version: "24"
-          cache: "pnpm"
-
-      - name: Setup Bun
-        run: npm install --global bun
+          cache: true
+          run-install: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: vp install --frozen-lockfile
 
       - name: Build project
-        run: pnpm run build
+        run: vp run build
 
       - name: Lint
-        run: pnpm run check
+        run: vp check
 
       - name: Run tests
-        run: pnpm run test:ci
+        run: vp run test:ci
 
       - name: Run type tests
-        run: pnpm run test:types
+        run: vp run test:types
