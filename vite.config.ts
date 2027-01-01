@@ -116,6 +116,9 @@ export default defineConfig({
         ]),
         test: {
           name: 'workerd',
+          // The Workers test plugin loses the source maps of files from Vitest's module cache, so failures
+          // would point at the wrong line.
+          fsModuleCache: false,
           include: ['__tests__/index.test.ts', '__tests__/workerd.test.ts'],
         },
       },
